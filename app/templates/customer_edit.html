@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Edit Customer | AFYALINK{% endblock %}
+{% block content %}
+<style>
+.customer-edit{max-width:700px;margin:20px auto;background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:24px;font-family:Arial,sans-serif}
+.customer-edit label{display:block;font-weight:700;margin:14px 0 6px}
+.customer-edit input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px}
+.customer-edit button,.customer-edit a{display:inline-block;margin-top:18px;padding:11px 16px;border:0;border-radius:8px;background:#0f766e;color:white;text-decoration:none;font-weight:700;cursor:pointer}
+.customer-edit a{background:#475569}
+</style>
+<div class="customer-edit">
+ <h2>Edit Customer</h2>
+ <p>Update the customer's registered information.</p>
+ <form method="POST">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for field in fields %}
+   <label for="{{ field }}">{{ field.replace("_"," ").title() }}</label>
+   <input id="{{ field }}" name="{{ field }}" value="{{ customer|attr(field) or '' }}">
+  {% endfor %}
+  <button type="submit">Save Customer Changes</button>
+  <a href="{{ url_for('customer_management.customer_list') }}">Cancel</a>
+ </form>
+</div>
+{% endblock %}

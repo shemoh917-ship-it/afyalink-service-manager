@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">CASE WORKSPACE / {{ case.reference }}</p>
+        <h1>{{ case.customer.full_name }}
+<div class="afya-client-payment">
+  <div class="afya-payment-heading">AFYALINK HEALTH - M-PESA</div>
+  <div><strong>Paybill:</strong> 880100</div>
+  <div><strong>Account:</strong> 776391</div>
+  <div><strong>Account name:</strong> AFYALINK HEALTH</div>
+  <div class="afya-payment-actions">
+    <a class="afya-pay-button" href="https://wa.me/254713257128?text=Hello%20AFYALINK%2C%20I%20need%20assistance%20with%20my%20service." target="_blank" rel="noopener">WhatsApp Client</a>
+    <button class="afya-copy-button" type="button"
+      onclick="navigator.clipboard.writeText('Paybill: 880100 | Account: 776391 | Account Name: AFYALINK HEALTH').then(()=>this.innerText='Copied!')">
+      Copy Paybill Details
+    </button>
+  </div>
+</div>
+</h1>
+        <p>{{ case.service_type }} · {{ case.customer.phone }}</p>
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('case_management.cases_register') }}">← Case Register</a>
+</div>
+
+<div class="case-summary-grid">
+    <div class="panel summary-card">
+        <span>Case Reference</span>
+        <strong>{{ case.reference }}</strong>
+    </div>
+    <div class="panel summary-card">
+        <span>Current Status</span>
+        <strong>{{ case.status }}</strong>
+    </div>
+    <div class="panel summary-card">
+        <span>Created</span>
+        <strong>{{ case.created_at.strftime('%d %b %Y') if case.created_at else '—' }}</strong>
+    </div>
+</div>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Official Application Details</h2>
+            <span>General tracking</span>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Official application reference</label>
+                <input name="official_reference" value="{{ details.get('official_reference', case.official_reference or '') }}">
+            </div>
+            <div class="form-group">
+                <label>Application date</label>
+                <input type="date" name="application_date" value="{{ details.get('application_date', '') }}">
+            </div>
+            <div class="form-group">
+                <label>Next follow-up date</label>
+                <input type="date" name="follow_up_date" value="{{ details.get('follow_up_date', '') }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>National ID & Waiting Card Tracking</h2>
+            <span>Where applicable</span>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Waiting card number</label>
+                <input name="waiting_card_number" value="{{ details.get('waiting_card_number', case.waiting_card_number or '') }}">
+            </div>
+            <div class="form-group">
+                <label>Date ready for collection</label>
+                <input type="date" name="ready_date" value="{{ details.get('ready_date', '') }}">
+            </div>
+            <div class="form-group">
+                <label>Date collected</label>
+                <input type="date" name="collected_date" value="{{ details.get('collected_date', '') }}">
+            </div>
+            <div class="form-group">
+                <label>Collection reference / receipt</label>
+                <input name="collection_reference" value="{{ details.get('collection_reference', '') }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>SHA Tracking</h2>
+            <span>Where applicable</span>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>SHA member reference</label>
+                <input name="sha_member_reference" value="{{ details.get('sha_member_reference', '') }}">
+            </div>
+            <div class="form-group">
+                <label>Household reference</label>
+                <input name="sha_household_reference" value="{{ details.get('sha_household_reference', '') }}">
+            </div>
+            <div class="form-group">
+                <label>Number of dependants</label>
+                <input type="number" min="0" name="dependants_count" value="{{ details.get('dependants_count', '') }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Birth Certificate Tracking</h2>
+            <span>Where applicable</span>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Registration type</label>
+                <select name="birth_registration_type">
+                    <option value="">Select registration type</option>
+                    {% for option in ['New registration', 'Late registration', 'Replacement', 'Correction / Amendment'] %}
+                    <option value="{{ option }}" {% if details.get('birth_registration_type') == option %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Birth entry reference</label>
+                <input name="birth_entry_reference" value="{{ details.get('birth_entry_reference', '') }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="form-group">
+            <label>Case notes and follow-up remarks</label>
+            <textarea name="notes" rows="5" placeholder="Record relevant service progress and follow-up notes...">{{ details.get('notes', '') }}</textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Save Case Information</button>
+    </div>
+</form>
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>Case Activity History</h2>
+        <span>{{ activities|length }} updates</span>
+    </div>
+
+    {% for activity in activities %}
+        <div class="activity-entry">
+            <strong>{{ activity.activity }}</strong>
+            <p>{{ activity.notes or '' }}</p>
+            <small>{{ activity.created_at.strftime('%d %b %Y, %H:%M') if activity.created_at else '' }}</small>
+        </div>
+    {% else %}
+        <p>No activity has been recorded yet. Saving case information will create the first entry.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

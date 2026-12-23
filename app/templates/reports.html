@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Monthly Reports | Afyalink{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2>Monthly Reports</h2>
+            <p class="text-muted">Create, manage and export your service reports.</p>
+        </div>
+        <a href="{{ url_for('reports.new_report') }}" class="btn btn-primary">
+            + Create New Report
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if reports %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Report Title</th>
+                                <th>Reporting Period</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for report in reports %}
+                            <tr>
+                                <td><strong>{{ report.title }}</strong></td>
+                                <td>
+                                    {{ months[report.report_month - 1] }}
+                                    {{ report.report_year }}
+                                </td>
+                                <td>{{ report.updated_at.strftime('%d %b %Y') if report.updated_at else '—' }}</td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           href="{{ url_for('reports.edit_report', report_id=report.id) }}">
+                                            Edit
+                                        </a>
+                                        <a class="btn btn-sm btn-outline-success"
+                                           href="{{ url_for('reports.export_report', report_id=report.id, format='docx') }}">
+                                            Word
+                                        </a>
+                                        <a class="btn btn-sm btn-outline-danger"
+                                           href="{{ url_for('reports.export_report', report_id=report.id, format='pdf') }}">
+                                            PDF
+                                        </a>
+                                        <a class="btn btn-sm btn-outline-secondary"
+                                           href="{{ url_for('reports.export_report', report_id=report.id, format='xlsx') }}">
+                                            Excel
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <h5>No monthly reports yet</h5>
+                    <p class="text-muted">Create your first report to get started.</p>
+                    <a href="{{ url_for('reports.new_report') }}" class="btn btn-primary">
+                        Create First Report
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

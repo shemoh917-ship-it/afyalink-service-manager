@@ -1,0 +1,66 @@
+﻿{% extends "base.html" %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">AFYALINK OPERATIONS</p>
+        <h1>Case Management</h1>
+        <p>Search, review and manage customer service applications.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('dashboard.new_case') }}">+ New Case</a>
+</div>
+
+<div class="panel">
+    <form method="GET" class="search-form">
+        <input type="text" name="q" value="{{ search }}"
+               placeholder="Search customer, phone, reference or service">
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-secondary" href="{{ url_for('case_management.cases_register') }}">Clear</a>
+    </form>
+</div>
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>Registered Cases</h2>
+        <span>{{ cases|length }} records</span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Date Created</th>
+                    <th>Management</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in cases %}
+                <tr>
+                    <td><strong>{{ item.reference }}</strong></td>
+                    <td>
+                        {{ item.customer.full_name }}
+                        <small>{{ item.customer.phone }}</small>
+                    </td>
+                    <td>{{ item.service_type }}</td>
+                    <td><span class="status-pill">{{ item.status }}</span></td>
+                    <td>{{ item.created_at.strftime('%d %b %Y') if item.created_at else '—' }}</td>
+                    <td>
+                        <a class="table-action"
+                           href="{{ url_for('case_management.manage_case', case_id=item.id) }}">
+                           Manage Case →
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">No cases found. Register a new case to begin.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

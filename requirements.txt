@@ -1,0 +1,12 @@
+﻿Flask
+Flask-SQLAlchemy
+Flask-WTF
+Flask-Login
+python-dotenv
+email-validator
+gunicorn
+psycopg[binary]
+openpyxl
+reportlab
+
+requests

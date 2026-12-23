@@ -1,0 +1,144 @@
+﻿{% extends "base.html" %}
+{% block title %}M-Pesa Transaction | Afyalink{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:850px">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+
+            <div class="text-center mb-4">
+                <h2>AFYALINK SERVICE MANAGER</h2>
+                <p class="text-muted">M-PESA TRANSACTION DETAILS</p>
+
+                {% if transaction.status == "Successful" %}
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        PAYMENT SUCCESSFUL
+                    </span>
+                {% elif transaction.status == "Pending" %}
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                        PAYMENT PENDING
+                    </span>
+                {% elif transaction.status == "Failed" %}
+                    <span class="badge bg-danger fs-6 px-3 py-2">
+                        PAYMENT FAILED
+                    </span>
+                {% elif transaction.status == "Verification Required" %}
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                        VERIFICATION REQUIRED
+                    </span>
+                {% else %}
+                    <span class="badge bg-secondary fs-6 px-3 py-2">
+                        {{ transaction.status }}
+                    </span>
+                {% endif %}
+            </div>
+
+            <hr>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Customer</div>
+                <div class="col-sm-7 fw-bold">
+                    {{ transaction.customer_name }}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Phone</div>
+                <div class="col-sm-7">{{ transaction.phone }}</div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Amount</div>
+                <div class="col-sm-7 fs-4 fw-bold">
+                    KES {{ "{:,.2f}".format(transaction.amount) }}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Account Reference</div>
+                <div class="col-sm-7">
+                    {{ transaction.account_reference }}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Service Case</div>
+                <div class="col-sm-7">
+                    {{ transaction.case_reference or "Not linked" }}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">M-Pesa Receipt</div>
+                <div class="col-sm-7 fw-bold">
+                    {{ transaction.mpesa_receipt_number or "Not received" }}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Checkout Request ID</div>
+                <div class="col-sm-7 text-break small">
+                    {{ transaction.checkout_request_id or "Not available" }}
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-sm-5 text-muted">Date Created</div>
+                <div class="col-sm-7">
+                    {{ transaction.created_at.strftime("%d %B %Y, %H:%M") }}
+                </div>
+            </div>
+
+            {% if transaction.result_description %}
+            <div class="alert alert-light border mt-3">
+                <strong>Transaction message:</strong><br>
+                {{ transaction.result_description }}
+            </div>
+            {% endif %}
+
+            {% if transaction.status == "Successful" and transaction.payment_record_id %}
+                <div class="alert alert-success mt-4">
+                    <strong>Payment record created.</strong>
+                    The M-Pesa transaction is linked to an Afyalink payment receipt.
+                </div>
+
+                <a class="btn btn-success"
+                   href="{{ url_for('payments.receipt', payment_id=transaction.payment_record_id) }}">
+                    View Payment Receipt
+                </a>
+
+                <a class="btn btn-outline-success"
+                   href="{{ url_for('payments.receipt_pdf', payment_id=transaction.payment_record_id) }}">
+                    Download PDF Receipt
+                </a>
+            {% elif transaction.status == "Pending" %}
+                <div class="alert alert-warning mt-4">
+                    Waiting for the M-Pesa callback. Do not record this payment
+                    as received until it is confirmed.
+                </div>
+            {% elif transaction.status == "Verification Required" %}
+                <div class="alert alert-warning mt-4">
+                    This transaction needs manual verification.
+                    Do not issue a paid receipt yet.
+                </div>
+            {% endif %}
+
+            <hr class="my-4">
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('payments.payments_home') }}"
+                   class="btn btn-outline-primary">
+                    Payments Dashboard
+                </a>
+
+                <a href="{{ url_for('mpesa.stk_push') }}"
+                   class="btn btn-primary">
+                    New STK Push
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

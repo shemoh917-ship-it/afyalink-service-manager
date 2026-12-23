@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Afyalink Service Manager{% endblock %}</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#071522;
+    color:#eaf3fa;
+}
+
+.sidebar {
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:255px;
+    background:linear-gradient(180deg,#10283b,#071522);
+    border-right:1px solid #244356;
+    padding:25px 15px;
+    overflow-y:auto;
+    z-index:1000;
+}
+
+.brand {
+    padding:8px 12px 25px;
+    border-bottom:1px solid #294354;
+    margin-bottom:22px;
+}
+
+.brand h2 {
+    margin:0;
+    color:#35d4c0;
+    font-size:21px;
+    letter-spacing:1px;
+}
+
+.brand small {
+    color:#a8bdca;
+}
+
+.nav-label {
+    color:#7996a8;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    padding:15px 12px 8px;
+}
+
+.sidebar a {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#c8d8e3;
+    text-decoration:none;
+    padding:12px 13px;
+    margin:4px 0;
+    border-radius:9px;
+    font-size:14px;
+    transition:.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background:linear-gradient(90deg,#124b59,#123449);
+    color:#42e0cb;
+    border-left:3px solid #35d4c0;
+}
+
+.main {
+    margin-left:255px;
+    min-height:100vh;
+}
+
+.topbar {
+    min-height:70px;
+    padding:20px 30px;
+    background:#0c2030;
+    border-bottom:1px solid #203b4e;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.topbar strong {
+    color:#35d4c0;
+}
+
+.content {
+    padding:30px;
+}
+
+@media(max-width:800px) {
+    .sidebar {
+        width:220px;
+    }
+    .main {
+        margin-left:220px;
+    }
+    .content {
+        padding:18px;
+    }
+}
+
+@media(max-width:560px) {
+    .sidebar {
+        position:relative;
+        width:100%;
+        height:auto;
+        max-height:360px;
+    }
+    .main {
+        margin-left:0;
+    }
+    .topbar {
+        padding:15px;
+    }
+}
+
+/* ===== AFYALINK CLEAN PROFESSIONAL DESIGN ===== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
+    font-weight: 700;
+}
+
+p, span, label, input, select, textarea, button, a, td, th {
+    font-family: Arial, Helvetica, sans-serif !important;
+    letter-spacing: normal !important;
+}
+
+/* Main content links become proper buttons */
+.content a:not(.plain-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    margin: 4px 3px;
+    border-radius: 8px;
+    background: #087e79;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #16a99b;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.content a:not(.plain-link):hover {
+    background: #0aa99a;
+    transform: translateY(-2px);
+}
+
+/* All form buttons */
+.content button,
+.content input[type="submit"],
+.content input[type="button"],
+.content input[type="reset"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    margin: 5px 3px;
+    border: 0;
+    border-radius: 8px;
+    background: #087e79;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.content button:hover,
+.content input[type="submit"]:hover,
+.content input[type="button"]:hover {
+    background: #0aa99a;
+    transform: translateY(-2px);
+}
+
+/* Secondary buttons */
+.content .secondary,
+.content a.secondary {
+    background: #263e52 !important;
+    border: 1px solid #456176 !important;
+}
+
+/* Destructive buttons */
+.content .danger,
+.content a.danger {
+    background: #a83242 !important;
+    border-color: #c44b5b !important;
+}
+
+/* Form controls */
+.content input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+.content select,
+.content textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    margin: 6px 0 14px;
+    border: 1px solid #365469;
+    border-radius: 8px;
+    background: #10283b;
+    color: #ffffff;
+    outline: none;
+}
+
+.content input:focus,
+.content select:focus,
+.content textarea:focus {
+    border-color: #35d4c0;
+    box-shadow: 0 0 0 2px rgba(53, 212, 192, .12);
+}
+
+/* Clean tables */
+.content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.content th {
+    color: #35d4c0;
+    font-weight: 700;
+    text-align: left;
+}
+
+.content th,
+.content td {
+    padding: 13px;
+    border-bottom: 1px solid #294354;
+}
+
+/* Consistent headings */
+.content h1 {
+    font-size: 27px;
+    color: #f1f7fb;
+}
+
+.content h2 {
+    font-size: 22px;
+    color: #eaf7ff;
+}
+
+.content h3 {
+    font-size: 18px;
+    color: #35d4c0;
+}
+
+/* Sidebar remains navigation, not oversized buttons */
+.sidebar a {
+    display: flex !important;
+    justify-content: flex-start !important;
+    background: transparent;
+    border: none;
+    margin: 4px 0;
+    padding: 12px 13px;
+    transform: none !important;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(90deg,#124b59,#123449) !important;
+    border-left: 3px solid #35d4c0;
+}
+
+/* Responsive action buttons */
+@media(max-width:600px) {
+    .content a:not(.plain-link),
+    .content button,
+    .content input[type="submit"] {
+        max-width: 100%;
+    }
+}
+</style>
+
+<style id="afyalink-payment-upgrade">
+.afya-client-payment {
+    margin: 9px 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0d9488;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #172554;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 390px;
+}
+.afya-payment-heading {
+    font-weight: 800;
+    color: #0f766e;
+    margin-bottom: 5px;
+}
+.afya-payment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+}
+.afya-pay-button, .afya-copy-button {
+    display: inline-block;
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 11px;
+    background: #0f766e;
+    color: white !important;
+    text-decoration: none !important;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+.afya-copy-button { background: #1e3a8a; }
+.afya-global-payment {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    width: 245px;
+    padding: 14px;
+    border-radius: 13px;
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 8px 30px #0004;
+    font: 13px/1.7 Arial, sans-serif;
+}
+.afya-global-payment strong { color: #5eead4; }
+.afya-global-payment a {
+    display: block;
+    text-align: center;
+    margin-top: 9px;
+    padding: 8px;
+    border-radius: 7px;
+    background: #0f766e;
+    color: white !important;
+    text-decoration: none !important;
+    font-weight: bold;
+}
+@media(max-width:600px) {
+    .afya-global-payment { right: 8px; bottom: 8px; width: 210px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>AFYALINK</h2>
+        <small>SERVICE MANAGER</small>
+    </div>
+
+    <div class="nav-label">MAIN WORKSPACE</div>
+
+    <a href="/dashboard"
+       class="{% if request.path == '/dashboard' %}active{% endif %}">
+       <span>⌂</span> Dashboard
+    </a>
+
+    <div class="nav-label">SERVICE MANAGEMENT</div>
+
+    <a href="/services/id"
+       class="{% if request.path == '/services/id' %}active{% endif %}">
+       <span>🪪</span> National ID Services
+    </a>
+
+    <a href="/services/waiting-cards"
+       class="{% if request.path == '/services/waiting-cards' %}active{% endif %}">
+       <span>📄</span> Waiting Cards
+    </a>
+
+    <a href="/services/sha"
+       class="{% if request.path == '/services/sha' %}active{% endif %}">
+       <span>🏥</span> SHA Services
+    </a>
+
+    <a href="/services/birth-certificates"
+       class="{% if request.path == '/services/birth-certificates' %}active{% endif %}">
+       <span>📜</span> Birth Certificates
+    </a>
+
+    <a href="/cases"
+       class="{% if request.path == '/cases' %}active{% endif %}">
+       <span>📁</span> Cases Register
+    </a>
+
+    <a href="/cases/new"
+       class="{% if request.path == '/cases/new' %}active{% endif %}">
+       <span>＋</span> Register New Case
+    </a>
+
+    <div class="nav-label">FINANCE</div>
+
+    <a href="/payments/"
+       class="{% if request.path.startswith('/payments') %}active{% endif %}">
+       <span>💳</span> Payments & Receipts
+    </a>
+
+    <a href="/payments/new">
+       <span>🧾</span> Record Payment
+    </a>
+
+    <div class="nav-label">REPORTING</div>
+
+    <a href="/reports/"
+       class="{% if request.path.startswith('/reports') %}active{% endif %}">
+       <span>📊</span> Monthly Reports
+    </a>
+
+    <a href="/reports/new">
+       <span>✍</span> Write New Report
+    </a>
+
+    <div class="nav-label">ACCOUNT</div>
+
+    <a href="/logout">
+       <span>⇥</span> Logout
+    </a>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <strong>AFYALINK SERVICE MANAGER</strong>
+        <span>Administration Workspace</span>
+    </header>
+
+    <section class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div style="padding:12px;margin-bottom:15px;background:#123b43;border-radius:8px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </section>
+
+</main>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

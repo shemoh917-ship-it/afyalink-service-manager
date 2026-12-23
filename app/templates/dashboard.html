@@ -1,0 +1,576 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Afyalink Service Manager{% endblock %}
+
+{% block content %}
+
+<div style="margin:18px 0;padding:18px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;font-family:Arial,sans-serif">
+ <h3 style="margin:0 0 7px;color:#0f172a">AFYALINK AUTOMATIC REPORTING</h3>
+ <p style="margin:0 0 12px;color:#475569">Generate monthly operational reports directly from dashboard records.</p>
+ <a href="{{ url_for('automatic_reports.automatic_reports_home') }}"
+ style="display:inline-block;padding:11px 16px;background:#0f766e;color:white;text-decoration:none;border-radius:8px;font-weight:700">
+ Open Automatic Reports
+ </a>
+</div>
+
+
+<div style="margin:14px 0">
+ <a href="{{ url_for('customer_management.customer_list') }}"
+ style="display:inline-block;padding:11px 16px;background:#0f766e;color:white;text-decoration:none;border-radius:8px;font-weight:700">
+ Customer Management - Edit / Delete Customers
+ </a>
+</div>
+
+
+<style>
+/* AFYALINK DASHBOARD - CLEAN PROFESSIONAL LAYOUT */
+
+.content,
+.content * {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+}
+
+.afya-dashboard {
+    width: 100%;
+    color: #eaf3fa;
+}
+
+.afya-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.afya-heading h1 {
+    margin: 5px 0;
+    font-size: 29px;
+    color: #f4f8fb;
+}
+
+.afya-heading p {
+    color: #9eb3c2;
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+.afya-eyebrow {
+    color: #35d4c0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.afya-btn {
+    display: inline-flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 19px !important;
+    border-radius: 8px !important;
+    background: #087e79 !important;
+    border: 1px solid #19a99b !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.afya-btn:hover {
+    background: #0aa99a !important;
+    transform: translateY(-2px);
+}
+
+.afya-btn-secondary {
+    background: #18374b !important;
+    border-color: #36576b !important;
+}
+
+.afya-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.afya-stat {
+    background: linear-gradient(145deg,#142f43,#0b1d2b);
+    border: 1px solid #29485b;
+    border-radius: 12px;
+    padding: 21px;
+}
+
+.afya-stat-label {
+    color: #a9bdca;
+    font-size: 13px;
+}
+
+.afya-stat-number {
+    font-size: 29px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 12px;
+}
+
+.afya-stat-mark {
+    color: #35d4c0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.afya-panel {
+    background: #102638;
+    border: 1px solid #29485b;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+.afya-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.afya-panel-heading h2 {
+    margin: 0;
+    font-size: 19px;
+    color: #f2f7fa;
+}
+
+.afya-muted {
+    color: #9eb3c2;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.afya-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.afya-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.afya-table th {
+    text-align: left;
+    padding: 13px;
+    color: #35d4c0;
+    font-size: 11px;
+    border-bottom: 1px solid #355367;
+}
+
+.afya-table td {
+    padding: 13px;
+    border-bottom: 1px solid #294354;
+    color: #dce8ef;
+    font-size: 13px;
+}
+
+.afya-table select {
+    background: #0b1d2b;
+    color: white;
+    border: 1px solid #355367;
+    padding: 9px;
+    border-radius: 6px;
+    max-width: 160px;
+}
+
+.afya-table button {
+    padding: 9px 13px;
+    background: #087e79;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.afya-empty {
+    text-align: center;
+    padding: 25px !important;
+    color: #9eb3c2 !important;
+}
+
+.afya-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.afya-module {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 155px;
+    padding: 20px !important;
+    margin: 0 !important;
+    background: linear-gradient(145deg,#153449,#0b1e2c) !important;
+    border: 1px solid #315367 !important;
+    border-radius: 11px !important;
+    text-decoration: none !important;
+    color: #ffffff !important;
+    transition: .2s ease;
+}
+
+.afya-module:hover {
+    transform: translateY(-4px);
+    border-color: #35d4c0 !important;
+    background: #173d4d !important;
+}
+
+.afya-module-code {
+    font-size: 12px;
+    font-weight: 700;
+    color: #35d4c0;
+    margin-bottom: 15px;
+}
+
+.afya-module strong {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.afya-module small {
+    color: #afc2ce;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.afya-module-action {
+    display: block;
+    margin-top: 15px;
+    color: #35d4c0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.afya-finance {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.afya-revenue {
+    color: #35d4c0;
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.afya-finance-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media(max-width:1000px) {
+    .afya-stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .afya-module-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .afya-stats,
+    .afya-module-grid {
+        grid-template-columns: 1fr;
+    }
+    .afya-heading h1 {
+        font-size: 24px;
+    }
+    .afya-panel {
+        padding: 15px;
+    }
+}
+</style>
+
+<div class="afya-dashboard">
+
+    <!-- PAGE HEADING -->
+    <div class="afya-heading">
+        <div>
+            <div class="afya-eyebrow">OFFICE COMMAND CENTRE</div>
+            <h1>Dashboard</h1>
+            <p>
+                Welcome back, {{ current_user.username }}.
+                Here's your office overview.
+            </p>
+        </div>
+
+        <a href="{{ url_for('dashboard.new_case') }}"
+           class="afya-btn">
+            + New Application
+        </a>
+    </div>
+
+    <!-- LIVE STATISTICS -->
+    <div class="afya-stats">
+
+        <div class="afya-stat">
+            <div class="afya-stat-label">Total Applications</div>
+            <div class="afya-stat-number">{{ total }}</div>
+            <div class="afya-stat-mark">ALL REGISTERED CASES</div>
+        </div>
+
+        <div class="afya-stat">
+            <div class="afya-stat-label">Pending Cases</div>
+            <div class="afya-stat-number">{{ pending }}</div>
+            <div class="afya-stat-mark">AWAITING ACTION</div>
+        </div>
+
+        <div class="afya-stat">
+            <div class="afya-stat-label">Processing</div>
+            <div class="afya-stat-number">{{ processing }}</div>
+            <div class="afya-stat-mark">IN PROGRESS</div>
+        </div>
+
+        <div class="afya-stat">
+            <div class="afya-stat-label">Completed</div>
+            <div class="afya-stat-number">{{ completed }}</div>
+            <div class="afya-stat-mark">FINISHED CASES</div>
+        </div>
+
+    </div>
+
+    <!-- RECENT APPLICATIONS -->
+    <div class="afya-panel">
+
+        <div class="afya-panel-heading">
+            <div>
+                <h2>Recent Applications</h2>
+                <div class="afya-muted">
+                    Latest customer service records
+                </div>
+            </div>
+
+            <a href="{{ url_for('case_management.cases_register') }}"
+               class="afya-btn afya-btn-secondary">
+                View All Cases
+            </a>
+        </div>
+
+        <div class="afya-table-wrap">
+            <table class="afya-table">
+
+                <thead>
+                    <tr>
+                        <th>REFERENCE</th>
+                        <th>CUSTOMER</th>
+                        <th>SERVICE</th>
+                        <th>STATUS</th>
+                        <th>UPDATE STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for case in cases %}
+                    <tr>
+
+                        <td>{{ case.reference }}</td>
+
+                        <td>
+                            <strong>{{ case.customer.full_name }}
+<div class="afya-client-payment">
+  <div class="afya-payment-heading">AFYALINK HEALTH - M-PESA</div>
+  <div><strong>Paybill:</strong> 880100</div>
+  <div><strong>Account:</strong> 776391</div>
+  <div><strong>Account name:</strong> AFYALINK HEALTH</div>
+  <div class="afya-payment-actions">
+    <a class="afya-pay-button" href="https://wa.me/254713257128?text=Hello%20AFYALINK%2C%20I%20need%20assistance%20with%20my%20service." target="_blank" rel="noopener">WhatsApp Client</a>
+    <button class="afya-copy-button" type="button"
+      onclick="navigator.clipboard.writeText('Paybill: 880100 | Account: 776391 | Account Name: AFYALINK HEALTH').then(()=>this.innerText='Copied!')">
+      Copy Paybill Details
+    </button>
+  </div>
+</div>
+</strong>
+                            <br>
+                            <small>{{ case.customer.phone }}</small>
+                        </td>
+
+                        <td>{{ case.service_type }}</td>
+
+                        <td>{{ case.status }}</td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('dashboard.update_status', case_id=case.id) }}">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <select name="status">
+                                    {% for s in ['Pending','Processing','Awaiting Collection','Completed','On Hold','Rejected'] %}
+                                    <option value="{{ s }}"
+                                        {% if case.status == s %}selected{% endif %}>
+                                        {{ s }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button type="submit">Save</button>
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="afya-empty">
+                            No applications yet. Register your first customer case.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- SERVICE MODULES -->
+    <div class="afya-panel">
+
+        <div class="afya-panel-heading">
+            <div>
+                <h2>Service Management</h2>
+                <div class="afya-muted">
+                    Open the service module you want to manage.
+                </div>
+            </div>
+        </div>
+
+        <div class="afya-module-grid">
+
+            <a href="/services/id" class="afya-module">
+                <div>
+                    <div class="afya-module-code">ID SERVICES</div>
+                    <strong>National ID Services</strong>
+                    <small>First applications, replacements and corrections.</small>
+                </div>
+                <span class="afya-module-action">OPEN MODULE &gt;</span>
+            </a>
+
+            <a href="/services/waiting-cards" class="afya-module">
+                <div>
+                    <div class="afya-module-code">WAITING CARDS</div>
+                    <strong>Waiting Card Management</strong>
+                    <small>Track waiting-card service cases.</small>
+                </div>
+                <span class="afya-module-action">OPEN MODULE &gt;</span>
+            </a>
+
+            <a href="/services/sha" class="afya-module">
+                <div>
+                    <div class="afya-module-code">HEALTH COVER</div>
+                    <strong>SHA Services</strong>
+                    <small>Manage SHA registration and related cases.</small>
+                </div>
+                <span class="afya-module-action">OPEN MODULE &gt;</span>
+            </a>
+
+            <a href="/services/birth-certificates" class="afya-module">
+                <div>
+                    <div class="afya-module-code">CIVIL REGISTRATION</div>
+                    <strong>Birth Certificates</strong>
+                    <small>Manage new applications and corrections.</small>
+                </div>
+                <span class="afya-module-action">OPEN MODULE &gt;</span>
+            </a>
+
+            <a href="{{ url_for('case_management.cases_register') }}"
+               class="afya-module">
+                <div>
+                    <div class="afya-module-code">CASE WORKSPACE</div>
+                    <strong>Cases Register</strong>
+                    <small>Search, open and update registered cases.</small>
+                </div>
+                <span class="afya-module-action">OPEN MODULE &gt;</span>
+            </a>
+
+            <a href="{{ url_for('dashboard.new_case') }}"
+               class="afya-module">
+                <div>
+                    <div class="afya-module-code">NEW APPLICATION</div>
+                    <strong>Register New Case</strong>
+                    <small>Create a new customer service request.</small>
+                </div>
+                <span class="afya-module-action">OPEN MODULE &gt;</span>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- FINANCIAL OVERVIEW -->
+    <div class="afya-panel">
+
+        <div class="afya-finance">
+
+            <div>
+                <div class="afya-eyebrow">FINANCIAL OVERVIEW</div>
+                <h2>Recorded Payments</h2>
+
+                <div class="afya-revenue">
+                    KES {{ "{:,.2f}".format(revenue|float) }}
+                </div>
+
+                <div class="afya-muted">
+                    Total payments recorded in the database.
+                </div>
+            </div>
+
+            <div class="afya-finance-actions">
+
+                <a href="/payments/" class="afya-btn">
+                    Payments & Receipts
+                </a>
+
+                <a href="/payments/new"
+                   class="afya-btn afya-btn-secondary">
+                    + Record Payment
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORTING -->
+    <div class="afya-panel">
+
+        <div class="afya-panel-heading">
+            <div>
+                <h2>Monthly Report Studio</h2>
+                <div class="afya-muted">
+                    Prepare, save and export your office reports.
+                </div>
+            </div>
+
+            <a href="/reports/" class="afya-btn">
+                Open Report Studio
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

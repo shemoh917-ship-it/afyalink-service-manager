@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Record Payment | Afyalink{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:850px">
+    <h2>Record Customer Payment</h2>
+    <p class="text-muted">Enter the payment details carefully.</p>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label class="form-label">Customer Name *</label>
+                <input name="customer_name" class="form-control mb-3"
+                       required maxlength="150">
+
+                <label class="form-label">Phone Number</label>
+                <input name="phone" class="form-control mb-3" maxlength="30">
+
+                <label class="form-label">Link to Service Case</label>
+                <select name="case_id" id="caseSelect" class="form-select mb-3">
+                    <option value="">No linked case</option>
+                    {% for case in cases %}
+                    <option value="{{ case.id }}"
+                            data-reference="{{ case.reference }}">
+                        {{ case.reference }} — {{ case.service_type }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label class="form-label">Amount Received (KES) *</label>
+                <input type="number" name="amount" class="form-control mb-3"
+                       min="0.01" max="9999999999.99" step="0.01" required>
+
+                <label class="form-label">Payment Method *</label>
+                <select name="method" class="form-select mb-3" required>
+                    <option value="">Select method</option>
+                    {% for method in methods %}
+                    <option value="{{ method }}">{{ method }}</option>
+                    {% endfor %}
+                </select>
+
+                <label class="form-label">Transaction Reference</label>
+                <input name="transaction_reference"
+                       class="form-control mb-3" maxlength="100"
+                       placeholder="M-Pesa code, bank reference, etc.">
+
+                <label class="form-label">Description / Notes</label>
+                <textarea name="description" class="form-control mb-4"
+                          rows="3" maxlength="2000"></textarea>
+
+                <button class="btn btn-primary" type="submit">
+                    Record Payment & Generate Receipt
+                </button>
+                <a href="{{ url_for('payments.payments_home') }}"
+                   class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

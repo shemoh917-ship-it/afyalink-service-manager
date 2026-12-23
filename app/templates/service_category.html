@@ -1,0 +1,55 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ title }} | Afyalink{% endblock %}
+
+{% block content %}
+
+<h1>{{ title }}</h1>
+<p style="color:#9bb4c4;">
+    View and manage cases registered under this service.
+</p>
+
+<div style="background:#10283b;padding:22px;border-radius:13px;margin-top:20px;">
+    <h3>Registered Cases: {{ cases|length }}</h3>
+
+    {% if cases %}
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="text-align:left;color:#39d6c2;">
+                <th style="padding:12px;">Reference</th>
+                <th style="padding:12px;">Service</th>
+                <th style="padding:12px;">Status</th>
+                <th style="padding:12px;">Date</th>
+                <th style="padding:12px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for case in cases %}
+            <tr style="border-top:1px solid #294354;">
+                <td style="padding:12px;">{{ case.reference }}</td>
+                <td style="padding:12px;">{{ case.service_type }}</td>
+                <td style="padding:12px;">{{ case.status }}</td>
+                <td style="padding:12px;">{{ case.created_at }}</td>
+                <td style="padding:12px;">
+                    <a style="color:#35d4c0;"
+                       href="{{ url_for('case_management.manage_case', case_id=case.id) }}">
+                       Open Case
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+        <p>No matching cases have been registered in this category yet.</p>
+    {% endif %}
+</div>
+
+<a href="/cases/new"
+   style="display:inline-block;margin-top:20px;padding:12px 20px;background:#087e79;color:white;text-decoration:none;border-radius:8px;">
+   + Register New Case
+</a>
+
+{% endblock %}

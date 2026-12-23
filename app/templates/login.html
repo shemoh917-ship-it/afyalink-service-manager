@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+{% block title %}Secure Login | Afyalink{% endblock %}
+{% block content %}
+<div class="login-card">
+    <div class="login-symbol">A</div>
+    <div class="eyebrow">AFYALINK SERVICE MANAGER</div>
+    <h1>Welcome back.</h1>
+    <p class="muted">Sign in to your secure administration workspace.</p>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Administrator username</label>
+        <input name="username" required autocomplete="username" placeholder="Enter username">
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+        <button class="primary full">Access Dashboard →</button>
+    </form>
+    <div class="login-footer">SECURE OFFICE MANAGEMENT PLATFORM</div>
+</div>
+{% endblock %}

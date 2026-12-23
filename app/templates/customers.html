@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Customer Management | AFYALINK{% endblock %}
+{% block content %}
+<style>
+.customer-page{font-family:Arial,sans-serif;color:#172554}
+.customer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.customer-panel{background:#fff;border:1px solid #dbe3ee;border-radius:13px;padding:18px;margin-bottom:18px}
+.customer-search{display:flex;gap:8px;flex-wrap:wrap}
+.customer-search input{padding:11px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px}
+.customer-btn{display:inline-block;padding:9px 13px;border:0;border-radius:7px;background:#0f766e;color:white!important;text-decoration:none!important;font-weight:700;cursor:pointer;font-size:13px}
+.customer-btn.edit{background:#1d4ed8}
+.customer-btn.delete{background:#b91c1c}
+.customer-table{width:100%;border-collapse:collapse;min-width:650px}
+.customer-table th,.customer-table td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0;font-size:13px}
+.customer-table th{background:#f1f5f9}
+.customer-scroll{overflow-x:auto}
+.customer-actions{display:flex;gap:7px;flex-wrap:wrap}
+.customer-muted{color:#64748b}
+</style>
+<div class="customer-page">
+ <div class="customer-head">
+  <div><h2>Customer Management</h2><p class="customer-muted">Manage customer details and protect service history.</p></div>
+  <a class="customer-btn" href="{{ url_for('dashboard.index') }}">Back to Dashboard</a>
+ </div>
+ <div class="customer-panel">
+  <form class="customer-search" method="GET">
+   <input name="q" value="{{ search }}" placeholder="Search name, phone or email">
+   <button class="customer-btn" type="submit">Search</button>
+   <a class="customer-btn edit" href="{{ url_for('customer_management.customer_list') }}">Show All</a>
+  </form>
+ </div>
+ <div class="customer-panel">
+  <h3>Registered Customers ({{ customers|length }})</h3>
+  <div class="customer-scroll">
+   <table class="customer-table">
+    <thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for customer in customers %}
+     <tr>
+      <td><strong>{{ customer_name(customer) }}</strong><br><span class="customer-muted">Customer #{{ customer.id }}</span></td>
+      <td>{{ customer.phone or "-" }}</td>
+      <td>{{ customer.email or "-" }}</td>
+      <td><div class="customer-actions">
+       <a class="customer-btn edit" href="{{ url_for('customer_management.edit_customer', customer_id=customer.id) }}">Edit</a>
+       <form method="POST" action="{{ url_for('customer_management.delete_customer', customer_id=customer.id) }}" onsubmit="return confirm('Are you sure you want to delete this customer? Linked service or payment records will be protected.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="customer-btn delete" type="submit">Delete</button>
+       </form>
+      </div></td>
+     </tr>
+    {% else %}
+     <tr><td colspan="4">No customers found.</td></tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+ </div>
+</div>
+{% endblock %}

@@ -1,0 +1,136 @@
+﻿{% extends "base.html" %}
+{% block title %}Payments | Afyalink{% endblock %}
+
+{% block content %}
+<style>
+.pay-wrap{max-width:1250px;margin:25px auto;padding:12px}
+.pay-banner{background:linear-gradient(120deg,#102a43,#087e8b);color:white;padding:27px;border-radius:15px;margin-bottom:22px}
+.pay-stat{background:white;border:1px solid #e1e8ef;border-radius:12px;padding:20px;height:100%;box-shadow:0 4px 15px rgba(0,0,0,.04)}
+.pay-stat small{color:#627d98}
+.pay-stat h3{margin-top:9px;color:#102a43}
+.pay-table{background:white;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.04)}
+.pay-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.mpesa-action{background:#20a66a;color:white;border:0}
+.mpesa-action:hover{background:#168653;color:white}
+.pay-shortcut{background:#f0f7fa;border:1px solid #d7e8ed;border-radius:12px;padding:18px;margin-bottom:22px}
+</style>
+
+<div class="pay-wrap">
+
+    <div class="pay-banner">
+        <h2>PAYMENTS & RECEIPTS</h2>
+        <p>Manage customer payments, M-Pesa transactions and digital receipts.</p>
+
+        <div class="pay-actions">
+            <a href="{{ url_for('payments.new_payment') }}" class="btn btn-light">
+                + Record New Payment
+            </a>
+
+            <a href="{{ url_for('mpesa.stk_push') }}" class="btn mpesa-action">
+                <strong>Send M-Pesa STK Push</strong>
+            </a>
+        </div>
+    </div>
+
+    <div class="pay-shortcut">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8">
+                <h5 class="mb-1">M-Pesa Customer Payments</h5>
+                <p class="text-muted mb-0">
+                    Initiate an STK payment prompt and track the transaction.
+                    Payments are only recorded after successful confirmation.
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{{ url_for('mpesa.stk_push') }}"
+                   class="btn btn-success">
+                    Initiate STK Push →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="pay-stat">
+                <small>Today's Collections</small>
+                <h3>KES {{ "{:,.2f}".format(today_total or 0) }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="pay-stat">
+                <small>This Month's Collections</small>
+                <h3>KES {{ "{:,.2f}".format(month_total or 0) }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="pay-stat">
+                <small>All Recorded Collections</small>
+                <h3>KES {{ "{:,.2f}".format(all_total or 0) }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="pay-table">
+        <div class="d-flex justify-content-between flex-wrap gap-3 mb-3">
+            <h4>Payment History</h4>
+
+            <form method="GET" class="d-flex gap-2">
+                <input name="q" value="{{ search }}" class="form-control"
+                       placeholder="Search receipts, customers or cases">
+                <button class="btn btn-outline-primary">Search</button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Receipt</th>
+                        <th>Customer</th>
+                        <th>Case</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for p in payments %}
+                    <tr>
+                        <td><strong>{{ p.receipt_number }}</strong></td>
+                        <td>{{ p.customer_name }}</td>
+                        <td>{{ p.case_reference or '—' }}</td>
+                        <td>KES {{ "{:,.2f}".format(p.amount) }}</td>
+                        <td>{{ p.method }}</td>
+                        <td>{{ p.created_at.strftime('%d %b %Y') }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary"
+                               href="{{ url_for('payments.receipt', payment_id=p.id) }}">
+                                Receipt
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            No payment records found.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-4 text-muted">
+        <small>
+            AFYALINK SERVICE MANAGER | PAYMENT MANAGEMENT
+        </small>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+﻿{% extends "base.html" %}
+{% block title %}New Application | Afyalink{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><div class="eyebrow">CASE MANAGEMENT</div><h1>New Application</h1><p class="muted">Register a customer and create a service case.</p></div>
+    <a href="{{ url_for('dashboard.index') }}" class="secondary button-link">← Dashboard</a>
+</div>
+<div class="panel form-panel">
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Customer Information</h2>
+    <div class="form-grid">
+        <div><label>Full name *</label><input name="full_name" required maxlength="150" placeholder="Customer's full name"></div>
+        <div><label>Phone number *</label><input name="phone" required maxlength="30" placeholder="07XXXXXXXX"></div>
+        <div><label>Email address</label><input type="email" name="email" placeholder="Optional email"></div>
+        <div><label>Service requested *</label>
+            <select name="service_type" required>
+                <option value="">Select service</option>
+                {% for service in services %}<option value="{{ service }}">{{ service }}</option>{% endfor %}
+            </select>
+        </div>
+    </div>
+    <label>Case description / notes</label>
+    <textarea name="description" rows="5" placeholder="Describe the customer's request and any relevant details..."></textarea>
+    <div class="form-actions"><a href="{{ url_for('dashboard.index') }}" class="secondary button-link">Cancel</a><button class="primary">Create Application →</button></div>
+</form>
+</div>
+{% endblock %}
