@@ -5,7 +5,7 @@ from flask import (
 from flask_login import login_required, current_user
 from app.models import db, ServiceCase
 from app.models.payment_records import PaymentRecord
-from datetime import datetime, date
+from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from io import BytesIO
 from sqlalchemy import func, or_
@@ -42,10 +42,15 @@ def payments_home():
 
     payments = query.order_by(PaymentRecord.created_at.desc()).limit(300).all()
 
+    today = date.today()
+    today_start = datetime.combine(today, datetime.min.time())
+    tomorrow_start = today_start + timedelta(days=1)
+
     today_total = db.session.query(
         func.coalesce(func.sum(PaymentRecord.amount), 0)
     ).filter(
-        func.date(PaymentRecord.created_at) == date.today().isoformat()
+        PaymentRecord.created_at >= today_start,
+        PaymentRecord.created_at < tomorrow_start
     ).scalar()
 
     month_total = db.session.query(
